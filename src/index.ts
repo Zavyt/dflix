@@ -895,13 +895,19 @@ const app = new Elysia()
     return new Response("No encontrado", { status: 404 });
   });
 
-app.listen({ port: PORT, hostname: HOST });
-console.log(`[dflix] servidor en http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT} · TMDB ${tmdbConfigured() ? "en vivo (clave del servidor)" : "sin clave: catálogo de prueba"}`);
+export default app;
 
-// Precalienta el home (provider + fichas TMDB) para que el primer usuario
-// no pague la descarga inicial completa del índice de TMDB.
-if (process.env.DFLIX_PREWARM !== "0") {
-  setTimeout(() => {
-    void getCatalogHome().catch(() => {});
-  }, 800).unref?.();
+// Solo arranca el servidor cuando se ejecuta directo (`bun src/index.ts`).
+// En Vercel la app se importa desde `api/index.ts` y ahí no debe escuchar.
+if (import.meta.main) {
+  app.listen({ port: PORT, hostname: HOST });
+  console.log(`[dflix] servidor en http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT} · TMDB ${tmdbConfigured() ? "en vivo (clave del servidor)" : "sin clave: catálogo de prueba"}`);
+
+  // Precalienta el home (provider + fichas TMDB) para que el primer usuario
+  // no pague la descarga inicial completa del índice de TMDB.
+  if (process.env.DFLIX_PREWARM !== "0") {
+    setTimeout(() => {
+      void getCatalogHome().catch(() => {});
+    }, 800).unref?.();
+  }
 }
