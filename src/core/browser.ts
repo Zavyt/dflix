@@ -427,8 +427,8 @@ export async function resolveMediaFromDetail(
         const direct = await page.evaluate(() => {
           const entries = performance
             .getEntriesByType("resource")
-            .map((entry) => entry.name)
-            .filter((name) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name));
+            .map((entry : { name : string }) => entry.name)
+            .filter((name : string) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name));
           return entries.length ? entries[entries.length - 1] : "";
         }).catch(() => "");
         url = direct || "";
@@ -681,8 +681,8 @@ export async function resolveMediaFromEmbed(
         const direct = await page.evaluate(() => {
           const video = document.querySelector("video");
           if (video?.currentSrc && !video.currentSrc.startsWith("blob:")) return video.currentSrc;
-          const entries = performance.getEntriesByType("resource").map((entry) => entry.name);
-          return entries.find((name) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name)) || "";
+          const entries = performance.getEntriesByType("resource").map((entry : { name : string }) => entry.name);
+          return entries.find((name : string) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name)) || "";
         }).catch(() => "");
         if (direct && !tried.has(direct)) {
           tried.add(direct);
