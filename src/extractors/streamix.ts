@@ -33,7 +33,7 @@ export class StreamixExtractor extends Extractor {
       candidates.find((candidate) => candidate.includes(host)) ??
       `${url.protocol}//${host}`;
 
-    const segments = url.pathname.split("/").filter((segment) => segment.length > 0);
+    const segments = url.pathname.split("/").filter((segment: string) => segment.length > 0);
     const fileCode = segments[segments.length - 1];
     if (!fileCode) throw new Error("File code not found in URL");
 

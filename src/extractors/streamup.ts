@@ -27,7 +27,7 @@ export class StreamUpExtractor extends Extractor {
   readonly mainUrl = "https://strmup.to";
 
   async extract(link: string): Promise<Video> {
-    const segments = new URL(link).pathname.split("/").filter((segment) => segment.length > 0);
+    const segments = new URL(link).pathname.split("/").filter((segment: string) => segment.length > 0);
     const code = segments[segments.length - 1];
     if (!code) throw new Error("File code not found in URL");
 

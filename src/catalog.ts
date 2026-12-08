@@ -360,7 +360,7 @@ export function dedupeCatalogItems(items: CatalogItem[]): CatalogItem[] {
   const merged: Array<{ item: CatalogItem; index: number }> = [];
   for (const group of groups.values()) {
     const buckets: Array<{ items: Array<{ item: CatalogItem; index: number }>; year: number | null }> = [];
-    for (const entry of group.sort((a, b) => itemRichness(b.item) - itemRichness(a.item))) {
+    for (const entry of group.sort((a: { item: CatalogItem; index: number }, b: { item: CatalogItem; index: number }) => itemRichness(b.item) - itemRichness(a.item))) {
       const year = entry.item.year ?? null;
       const bucket = buckets.find((candidate) =>
         year == null || candidate.year == null || Math.abs(candidate.year - year) <= 1);
@@ -691,7 +691,7 @@ async function resolveTmdbEntry(
   if (running) return running;
 
   const request = searchTmdbEntry(item)
-    .then((entry) => {
+    .then((entry: TmdbIndexEntry | null) => {
       tmdbSearchCache.set(key, { at: Date.now(), entry });
       if (tmdbSearchCache.size > 2_000) {
         const oldest = tmdbSearchCache.keys().next().value;

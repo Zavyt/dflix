@@ -80,13 +80,13 @@ export class AfterDarkExtractor extends Extractor {
 
       const pairRegex = /"k":\[([^\]]+)\],"v":\[([^\]]+)\]/g;
       for (const match of body.matchAll(pairRegex)) {
-        const keys = match[1].split(",").map((key) => key.trim().replace(/^"|"$/g, ""));
+        const keys = match[1].split(",").map((key: string) => key.trim().replace(/^"|"$/g, ""));
         const values: string[] = [];
         for (const value of match[2].matchAll(/"s":"([^"]*)"/g)) values.push(value[1]);
         if (keys.length !== values.length) continue;
 
         const data: Record<string, string> = {};
-        keys.forEach((key, index) => (data[key] = values[index]));
+        keys.forEach((key: string, index: number) => (data[key] = values[index]));
 
         const service = (data.service ?? "").toLowerCase();
         let url = data.url ?? data.embedUrl;

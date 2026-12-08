@@ -29,7 +29,7 @@ export class VidaraExtractor extends Extractor {
 
   async extract(link: string): Promise<Video> {
     const url = new URL(link);
-    const segments = url.pathname.split("/").filter((segment) => segment.length > 0);
+    const segments = url.pathname.split("/").filter((segment: string) => segment.length > 0);
     const filecode = segments[segments.length - 1];
     if (!filecode) throw new Error("File code not found in URL");
 
