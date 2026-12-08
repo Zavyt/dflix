@@ -531,8 +531,8 @@ export async function resolveMediaFromPlayer(
           if (video?.currentSrc && !video.currentSrc.startsWith("blob:")) return video.currentSrc;
           const entries = performance
             .getEntriesByType("resource")
-            .map((entry) => entry.name)
-            .filter((name) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name));
+            .map((entry : { name : string }) => entry.name)
+            .filter((name : string) => /\.(m3u8|mp4)(?:[?#]|$)|\/p\.php\?/i.test(name));
           return entries.length ? entries[entries.length - 1] : "";
         }).catch(() => "");
         url = direct || "";
