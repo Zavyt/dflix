@@ -1,0 +1,66 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — héroe / panel destacado */
+/* ---------- Layout ---------- */
+  main{padding-bottom:0}
+  .wrap{padding:0 4vw}
+
+  /* ---------- Hero panel (carrusel a casi pantalla completa, tamaño fijo) ---------- */
+  /* Altura fija en svh/dvh: todos los destacados miden lo mismo sin
+     importar cuánto texto traiga cada título, y ocupan casi toda la
+     pantalla del dispositivo (ancho completo, sin márgenes laterales). */
+  .hero{position:relative;margin:0;width:100%;height:100svh;height:100dvh;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;background:#000;border-radius:0;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  /* La imagen es más alta que el héroe (124%) para que el parallax al
+     hacer scroll tenga recorrido sin dejar huecos arriba ni abajo. */
+  .hero-bg{position:absolute;left:0;right:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center 20%;opacity:0;transition:opacity .8s;will-change:transform;transform:translate3d(0,0,0)}
+  .hero-bg.show{opacity:1}
+  /* Tráiler de fondo: cubre la misma zona que el banner, sin controles. */
+  .hero-trailer{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;pointer-events:none;background:#000;transition:opacity .6s ease}
+  .hero-trailer.ready{opacity:1}
+  .hero-trailer iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:auto;aspect-ratio:16/9;min-height:100%;border:0;pointer-events:none;transform:translate(-50%,-50%) scale(1.02)}
+  .hero-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.66) 44%,rgba(0,0,0,.12) 78%),linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.58) 28%,transparent 54%),linear-gradient(180deg,rgba(0,0,0,.72),transparent 26%)}
+  .hero-body{position:relative;z-index:2;padding:120px 40px 74px;max-width:620px;will-change:transform,opacity}
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+  .hero-kicker::before{content:"";width:8px;height:8px;background:var(--accent);border-radius:1px}
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;margin:.3em 0 .32em;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+  .meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;color:#d9d9d9;font-size:.9rem;font-weight:600}
+  .meta-line .score{color:var(--gold);font-weight:800}
+  .meta-line .badge{border:1px solid #8a8a8a;border-radius:3px;padding:0 7px;font-size:.74rem;color:#fff;background:rgba(255,255,255,.06)}
+  .meta-line .badge.red{border-color:var(--accent);color:#5ff0c8}
+  .hero p{color:#e3e3e3;font-size:.98rem;margin:13px 0 20px;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:11px 26px;font-size:.98rem;font-weight:700;min-height:48px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-play{background:var(--accent);color:#190706;box-shadow:0 8px 24px rgba(255,77,61,.35)}
+  .btn-play:hover{background:#ff7a63;transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,77,61,.45)}
+  .btn-accent{background:var(--accent);color:#190706;box-shadow:0 8px 24px rgba(255,77,61,.3)}
+  .btn-accent:hover{background:#ff7a63;transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:#111}
+  .btn-ghost:hover{background:#e6e6e6;transform:translateY(-2px)}
+  .btn-outline{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.65)}
+  .btn-outline:hover{border-color:#fff;transform:translateY(-2px)}
+  .btn-icon{width:46px;height:46px;min-height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:1.05rem}
+  .btn-icon svg{width:20px;height:20px}
+  .btn-icon:hover{border-color:#fff}
+  .btn-icon.on{border-color:var(--gold);color:var(--gold)}
+  .hero-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);z-index:3;width:68px;height:68px;min-height:68px;border-radius:50%;border:0;background:var(--accent);color:#190706;display:flex;align-items:center;justify-content:center;padding:0 0 0 3px;box-shadow:0 14px 34px rgba(255,77,61,.42),0 0 0 8px rgba(255,77,61,.12)}
+  .hero-center svg{width:24px;height:24px;color:currentColor;margin-left:2px}
+  .hero-center:hover{background:#ff735e;transform:translate(-50%,-58%) scale(1.06)}
+  .hero-tabs{position:absolute;left:40px;bottom:0;z-index:3;display:flex;gap:26px}
+  .hero-tabs button{border:0;background:transparent;color:#cfcfcf;font-size:.9rem;font-weight:600;padding:12px 2px;min-height:44px;border-bottom:3px solid transparent;border-radius:0}
+  .hero-tabs button:hover{color:#fff}
+  .hero-tabs button.active{color:#fff;border-bottom-color:var(--accent)}
+  .hero-dots{position:absolute;right:26px;bottom:20px;z-index:3;display:flex;gap:7px}
+  .hero-dots button{width:24px;height:6px;min-height:6px;border:0;border-radius:999px;background:rgba(255,255,255,.35);padding:0;transition:width .3s,background .3s}
+  .hero-dots button.active{background:var(--accent);width:36px}
+  /* Teléfonos muy estrechos: el héroe baja un poco el bloque de texto
+     para que el logo no quede debajo de la barra superior fija. */
+  @media (max-width:380px){
+    .hero{min-height:500px}
+    .hero-body{padding:82px 16px 62px}
+    .hero-kicker{font-size:.68rem}
+    .hero h1{font-size:2rem}
+    .hero p{font-size:.9rem;-webkit-line-clamp:2;margin:10px 0 14px}
+    .btn{padding:10px 17px;font-size:.9rem;min-height:44px}
+    .hero-tabs{left:16px;gap:16px}
+    .hero-dots{right:16px}
+  }

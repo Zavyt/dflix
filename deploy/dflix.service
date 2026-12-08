@@ -1,0 +1,36 @@
+[Unit]
+Description=Dflix (Bun + Elysia)
+Documentation=file:///opt/dflix/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dflix
+Group=dflix
+WorkingDirectory=/opt/dflix
+EnvironmentFile=/etc/dflix/dflix.env
+# Ajusta la ruta si Bun está instalado en otro sitio (`command -v bun`).
+ExecStart=/usr/local/bin/bun run start
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=30
+LimitNOFILE=65536
+UMask=0077
+
+# Endurecimiento compatible con Playwright/Xvfb y con la caché local.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+StateDirectory=dflix
+LogsDirectory=dflix
+StateDirectoryMode=0750
+LogsDirectoryMode=0750
+
+[Install]
+WantedBy=multi-user.target

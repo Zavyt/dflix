@@ -1,0 +1,22 @@
+<header class="topbar" id="topbar">
+  <a class="m-logo" href="#" data-nav="home" aria-label="Dflix — Inicio">DFLIX</a>
+  <nav class="top-links" aria-label="Secciones">
+    <button data-nav="home" class="active">Inicio</button>
+    <button data-nav="movies">Películas</button>
+    <button data-nav="series">Series</button>
+    <button data-nav="anime">Anime</button>
+    <button data-nav="tv">TV en vivo</button>
+    <button data-nav="explore">Explorar</button>
+    <button data-nav="list">Mi lista</button>
+  </nav>
+  <div class="grow"></div>
+  <label class="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="searchInput" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el catálogo" />
+  </label>
+  <button class="bell-btn" id="bellBtn" aria-label="Abrir la bandeja de avisos" title="Avisos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+    <span class="bell-badge" id="notifBadge" hidden>0</span>
+  </button>
+  <button class="avatar-btn" id="avatarBtn" data-open-profile aria-label="Abrir mi perfil" title="Mi perfil">🦊</button>
+</header>

@@ -1,0 +1,16 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — pie de página */
+/* ---------- Footer BLANCO (como el diseño) ---------- */
+  footer{margin-top:10px;background:var(--bg-2);color:var(--text);border-top:1px solid var(--line-soft)}
+  .foot-in{padding:38px 4vw 8px;max-width:1280px;margin:0 auto}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:26px}
+  footer .f-logo{font-family:var(--logo);font-size:2.1rem;color:var(--accent);line-height:1}
+  footer .f-note{color:var(--muted);font-size:.83rem;margin:12px 0 0;max-width:40ch}
+  footer h4{margin:4px 0 11px;font-size:.86rem;color:var(--text)}
+  footer ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:.83rem;display:grid;gap:8px}
+  footer button.linklike{background:none;border:0;color:var(--muted);font-size:.83rem;padding:2px 0;text-align:left;min-height:28px}
+  footer button.linklike:hover{color:var(--accent)}
+  .foot-social{display:flex;gap:18px;justify-content:center;padding:24px 0 4px;color:var(--muted)}
+  .foot-social svg{width:17px;height:17px}
+  .legal{padding:10px 4vw 26px;color:var(--muted-2);font-size:.76rem;text-align:center;display:flex;flex-direction:column;gap:5px;max-width:1280px;margin:0 auto}
+  .legal b{color:var(--muted)}

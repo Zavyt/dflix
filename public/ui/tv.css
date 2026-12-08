@@ -1,0 +1,38 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — TV en vivo: escenario y cuadrícula de canales */
+  .tv-wrap{max-width:1180px;margin:0 auto;padding:6px 4vw 64px}
+  .tv-stage{background:#000;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .tv-stage video{width:100%;aspect-ratio:16/9;display:block;background:#000;max-height:72vh}
+  .tv-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+  .tv-cats::-webkit-scrollbar{display:none}
+  .tv-cat-pill{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.82rem;white-space:nowrap}
+  .tv-cat-pill:hover{border-color:#4a4a4a}
+  .tv-cat-pill.active{border-color:var(--accent);color:var(--accent);background:rgba(255,77,61,.08)}
+  .tv-status{margin:14px 2px 0;color:var(--muted);font-size:.92rem;font-weight:600}
+  .tv-status.err{color:#ff9d9d}
+  .tv-now{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 2px 2px;min-height:30px}
+  .tv-now strong{font-size:1.15rem}
+  .tv-now span{color:var(--muted);font-size:.9rem}
+  .tv-live{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;letter-spacing:.06em;color:#ff8080}
+  .tv-live i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;flex:none;animation:livePulse 1.6s ease infinite}
+  .tv-live.big{font-size:.74rem;color:#ff9d9d}
+  @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:13px;margin-top:20px}
+  .tv-tile{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--text);min-height:76px;min-width:0}
+  .tv-tile:hover{border-color:#4a4a4a}
+  .tv-tile.active{border-color:var(--accent);background:rgba(255,77,61,.07)}
+  .tv-ico{flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:var(--logo);font-size:1.12rem;letter-spacing:.03em;color:rgba(0,0,0,.78)}
+  .tv-logo{flex:none;width:48px;height:48px;object-fit:contain;border-radius:13px;background:#111;padding:4px}
+  .tv-meta{flex:1;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:1px}
+  .tv-name{font-weight:700;font-size:.97rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tv-cat{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tv-note{color:var(--muted-2);font-size:.82rem;margin:22px 2px 0;max-width:75ch}
+  @media (max-width:640px){
+    .tv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tv-tile{flex-direction:column;align-items:stretch;gap:9px;padding:12px}
+    .tv-tile .tv-live{align-self:flex-start}
+    .tv-tile .tv-ico,.tv-tile .tv-logo{align-self:flex-start}
+  }
+  @media (max-width:380px){
+    .tv-grid{grid-template-columns:minmax(0,1fr)}
+  }

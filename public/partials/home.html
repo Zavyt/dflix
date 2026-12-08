@@ -1,0 +1,40 @@
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="hero" id="hero">
+      <img class="hero-bg" id="heroBg" alt="" />
+      <div class="hero-trailer" id="heroTrailer" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-body">
+        <span class="hero-kicker" id="heroKicker">Destacado</span>
+        <h1 id="heroTitle">—</h1>
+        <div class="meta-line" id="heroMeta"></div>
+        <p id="heroOverview"></p>
+        <div class="btn-row" id="heroActions"></div>
+      </div>
+      <button class="hero-center" id="heroPlay" aria-label="Reproducir destacado"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="ep-panel" id="epPanel">
+        <div class="ep-season"><span id="epSeason">Selección Dflix</span><span aria-hidden="true">▾</span></div>
+        <div id="epList"></div>
+        <div class="hero-timeline" id="heroTimeline"></div>
+      </div>
+      <div class="hero-tabs" role="tablist" aria-label="Secciones del destacado">
+        <button class="active" data-herotab="overview">Resumen</button>
+        <button data-herotab="episodes">Episodios</button>
+        <button id="heroTabDetail" data-open="">Detalles</button>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Destacados"></div>
+    </div>
+
+    <section class="vp-band" aria-label="Reproductor de video">
+      <div class="vp-in">
+        <div class="vp-card" id="vpCard"></div>
+        <div class="vp-info">
+          <h2>Bienvenido.</h2>
+          <p>Explora todo el catalogo de Dflix y disfruta de tu contenido favorito en un solo lugar y desde cualquier dispositivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="continueWrap"></div>
+    <div id="rows"></div>
+  </section>

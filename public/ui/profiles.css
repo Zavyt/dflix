@@ -1,0 +1,89 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — perfiles: pantalla «¿Quién está viendo?», PIN y editor de perfil */
+/* ---------- Pantalla previa de perfiles ---------- */
+  .profiles-screen{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+  .profiles-screen[hidden]{display:none}
+  .ps-in{max-width:920px;margin:0 auto;padding:calc(7vh + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));text-align:center}
+  .ps-logo{font-family:var(--logo);font-size:2.6rem;color:var(--accent);letter-spacing:.05em;line-height:1}
+  .ps-in h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin:26px 0 8px;font-weight:800}
+  .ps-sub{color:var(--muted);margin:0 auto;max-width:52ch}
+  .ps-grid{display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center;margin:40px 0 34px}
+  .ps-tile{background:none;border:0;color:var(--text);width:132px;padding:0;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:0}
+  .ps-avatar{position:relative;width:106px;height:106px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:3.1rem;line-height:1;border:3px solid transparent;transition:border-color .18s ease,box-shadow .18s ease;flex:none;overflow:hidden;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.16),transparent 58%),var(--avatar-color,var(--surface-2));box-shadow:0 12px 28px rgba(0,0,0,.38)}
+  .ps-avatar-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+  .ps-avatar-fallback{font-family:var(--logo);font-size:2.4rem;color:#fff}
+  .ps-tile:hover .ps-avatar,.ps-tile:focus-visible .ps-avatar{border-color:#fff}
+  .ps-name{font-weight:700;font-size:1.02rem;color:var(--muted);transition:color .18s ease;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ps-tile:hover .ps-name{color:#fff}
+  .ps-tags{display:flex;gap:6px;min-height:22px;align-items:center}
+  .ps-tag{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .ps-tag svg{width:11px;height:11px}
+  .ps-tag.kids{color:#190706;background:var(--gold);border-color:var(--gold)}
+  .ps-edit-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);border-radius:22px;color:#fff}
+  .ps-edit-badge svg{width:34px;height:34px}
+  .ps-add .ps-avatar{border:2px dashed #3d3d3d;background:var(--surface);color:var(--muted)}
+  .ps-add .ps-avatar svg{width:40px;height:40px}
+  .ps-add:hover .ps-avatar{border-color:var(--accent);color:var(--accent)}
+  .ps-actions{display:flex;justify-content:center}
+  .ps-note{color:var(--muted-2);font-size:.82rem;margin:26px auto 0;max-width:56ch}
+
+/* ---------- PIN ---------- */
+  .ps-pin{max-width:440px;margin:0 auto;padding:calc(9vh + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));text-align:center}
+  .ps-pin h1{font-size:clamp(1.5rem,4vw,2rem);margin:18px 0 6px;font-weight:800}
+  .pin-dots{display:flex;gap:14px;justify-content:center;margin:30px 0 8px}
+  .pin-dot{width:17px;height:17px;border-radius:50%;border:2px solid #4a4a4a;transition:background .15s,border-color .15s}
+  .pin-dot.on{background:var(--accent);border-color:var(--accent)}
+  .pin-dots.shake{animation:pinShake .4s ease}
+  @keyframes pinShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .pin-error{color:#ff9d9d;min-height:1.4em;font-size:.9rem;font-weight:600;margin:6px 0 0}
+  .pin-pad{display:grid;grid-template-columns:repeat(3,74px);gap:12px;justify-content:center;margin-top:22px}
+  .pin-pad button{width:74px;height:60px;min-height:60px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:#fff;font-size:1.35rem;font-weight:700}
+  .pin-pad button:hover{border-color:var(--accent);color:var(--accent)}
+  .pin-pad button.util{font-size:.95rem;color:var(--muted)}
+  .pin-cancel{margin-top:26px;background:none;border:0;color:var(--muted);font-weight:700;font-size:.95rem;min-height:44px}
+  .pin-cancel:hover{color:#fff}
+
+/* ---------- Editor de perfil ---------- */
+  #profileEditor{z-index:210}
+  .pe-preview{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 18px}
+  .pe-preview .ps-avatar{width:92px;height:92px;font-size:2.7rem;border-radius:22px}
+  .pe-preview .ps-name{color:var(--text);font-size:1.05rem}
+  .avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .pe-ava{border:2px solid var(--line);background:var(--surface);border-radius:16px;min-height:0;aspect-ratio:1;padding:0;line-height:1;overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s}
+  .pe-ava .ps-avatar-img{width:100%;height:100%;object-fit:cover}
+  .pe-ava:hover{border-color:var(--muted);transform:translateY(-2px)}
+  .pe-ava.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,77,61,.18),0 10px 22px rgba(0,0,0,.4)}
+  .pe-ava.sel{border-color:var(--accent);background:rgba(255,77,61,.13)}
+  .color-row{display:flex;gap:9px;flex-wrap:wrap}
+  .pe-color{width:36px;height:36px;min-height:36px;border-radius:50%;border:2px solid transparent;padding:0}
+  .pe-color.sel{border-color:#fff;box-shadow:0 0 0 2px var(--bg-2),0 0 0 4px currentColor}
+  .switch-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--surface);cursor:pointer}
+  .switch-row + .switch-row{margin-top:10px}
+  .switch-row input{position:absolute;opacity:0;width:0;height:0}
+  .switch-row .track{flex:none;width:46px;height:26px;border-radius:999px;background:#3a3a3a;position:relative;transition:background .2s;margin-top:2px}
+  .switch-row .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+  .switch-row input:checked + .track{background:var(--accent)}
+  .switch-row input:checked + .track::after{left:23px}
+  .switch-row input:disabled + .track{opacity:.35}
+  .switch-row input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+  .switch-row strong{display:block;font-size:.94rem}
+  .switch-row span{color:var(--muted);font-size:.82rem}
+  .pe-error{color:#ff9d9d;font-size:.88rem;font-weight:600;min-height:1.3em;margin:4px 0 10px}
+  .field input[type="number"]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:11px 13px;font-size:.95rem;min-height:46px}
+
+/* Los avisos deben verse también sobre la pantalla de perfiles */
+  .toast{z-index:300}
+
+/* Avatar del perfil activo en la barra superior y el cajón */
+  #avatarBtn{font-size:1.18rem;overflow:hidden;padding:0}
+  #avatarBtn .avatar-img,.drawer .who .avatar-btn .avatar-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+  .drawer .who .avatar-btn{font-size:1.8rem;overflow:hidden;padding:0}
+
+  @media (max-width:640px){
+    .ps-tile{width:104px}
+    .ps-avatar{width:84px;height:84px;font-size:2.5rem;border-radius:20px}
+    .ps-grid{gap:22px 14px}
+    .avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .pin-pad{grid-template-columns:repeat(3,68px)}
+    .pin-pad button{width:68px}
+  }

@@ -1,0 +1,29 @@
+# Dflix · proxy inverso con TLS automático
+# Uso:
+#   DFLIX_DOMAIN=dflix.example.com ACME_EMAIL=tu@correo.com caddy run --config deploy/Caddyfile
+# El DNS del dominio debe apuntar al servidor y los puertos 80/443 deben estar abiertos.
+
+{
+	email {$ACME_EMAIL}
+}
+
+{$DFLIX_DOMAIN} {
+	encode zstd gzip
+
+	# -1 desactiva el buffering: los segmentos HLS y el vídeo deben salir
+	# en cuanto el navegador los pide. Sin esto, Caddy acumula respuestas.
+	reverse_proxy 127.0.0.1:3000 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}

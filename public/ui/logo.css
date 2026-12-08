@@ -1,0 +1,15 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — logos oficiales de títulos (héroe y popup de detalles) */
+/* El logo sin fondo sustituye al nombre en texto cuando el título
+   tiene uno; se limita en ancho y alto para que todos los destacados
+   ocupen lo mismo y no empuje el resto del contenido. */
+  .title-logo{display:block;width:auto;height:auto;max-width:min(430px,80vw);max-height:148px;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 10px 28px rgba(0,0,0,.5))}
+  .modal-hero .title-logo{max-width:min(320px,62vw);max-height:92px}
+  @media (max-width:640px){
+    .title-logo{max-height:104px}
+    .modal-hero .title-logo{max-height:72px}
+  }
+  @media (max-width:380px){
+    .title-logo{max-height:82px;max-width:72vw}
+    .modal-hero .title-logo{max-height:62px}
+  }

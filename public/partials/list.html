@@ -1,0 +1,15 @@
+  <!-- MY LIST -->
+  <section id="view-list" hidden>
+    <div class="view-head">
+      <h1>Mi lista</h1>
+      <p>La lista, los favoritos y el historial de tu perfil activo viven solo en este navegador (almacenamiento local). Cada perfil tiene los suyos. Nada se sube a ningún servidor.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Secciones de mi lista">
+      <button data-listtab="watchlist" class="active">Ver después · <b id="cWatch">0</b></button>
+      <button data-listtab="favorites">Favoritos · <b id="cFav">0</b></button>
+      <button data-listtab="history">Historial · <b id="cHist">0</b></button>
+      <button data-listtab="rated">Mis calificaciones · <b id="cRated">0</b></button>
+    </div>
+    <div class="grid" id="listGrid"></div>
+    <div class="empty" id="listEmpty" hidden><strong>Todavía no hay nada aquí</strong><span id="listEmptyMsg">Agrega títulos con el botón + Mi lista o el corazón en cada ficha.</span></div>
+  </section>

@@ -1,0 +1,27 @@
+<!-- PANTALLA PREVIA DE PERFILES -->
+<div class="profiles-screen" id="profilesScreen" hidden>
+  <div class="ps-in" id="psPicker">
+    <div class="ps-logo">DFLIX</div>
+    <h1 id="psTitle">¿Quién está viendo?</h1>
+    <p class="ps-sub" id="psSub">Elige tu perfil para entrar.</p>
+    <div class="ps-grid" id="psGrid"></div>
+    <div class="ps-actions">
+      <button class="btn btn-outline" id="psManage" style="min-height:46px;padding:10px 22px">Administrar perfiles</button>
+    </div>
+    <p class="ps-note">Cada perfil guarda su propia lista, favoritos, historial y avance. El catálogo se carga desde el servidor; tus perfiles y listas viven solo en este navegador.</p>
+  </div>
+  <div class="ps-pin" id="psPin" hidden>
+    <div class="ps-logo">DFLIX</div>
+    <h1 id="psPinTitle">Ingresa tu PIN</h1>
+    <p class="ps-sub" id="psPinSub"></p>
+    <div class="pin-dots" id="psPinDots"></div>
+    <p class="pin-error" id="psPinError" role="alert"></p>
+    <div class="pin-pad" role="group" aria-label="Teclado del PIN">
+      <button data-pinkey="1">1</button><button data-pinkey="2">2</button><button data-pinkey="3">3</button>
+      <button data-pinkey="4">4</button><button data-pinkey="5">5</button><button data-pinkey="6">6</button>
+      <button data-pinkey="7">7</button><button data-pinkey="8">8</button><button data-pinkey="9">9</button>
+      <button class="util" data-pin-cancel>Cancelar</button><button data-pinkey="0">0</button><button class="util" data-pinkey="back" aria-label="Borrar dígito">⌫</button>
+    </div>
+    <button class="pin-cancel" data-pin-cancel>Volver a los perfiles</button>
+  </div>
+</div>

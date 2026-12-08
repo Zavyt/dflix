@@ -1,0 +1,32 @@
+  <!-- CATALOG (movies / series / anime / explore / search) -->
+  <section id="view-catalog" hidden>
+    <div class="view-head">
+      <h1 id="catTitle">Explorar</h1>
+      <p id="catDesc"></p>
+    </div>
+    <div class="chips" id="genreChips" aria-label="Filtrar por género"></div>
+    <div class="filters">
+      <label>Tipo
+        <select id="fType">
+          <option value="all">Todo</option>
+          <option value="movie">Películas</option>
+          <option value="tv">Series</option>
+          <option value="anime">Anime</option>
+        </select>
+      </label>
+      <label>Año
+        <select id="fYear"><option value="all">Todos</option></select>
+      </label>
+      <label>Ordenar por
+        <select id="fSort">
+          <option value="popularity">Popularidad</option>
+          <option value="rating">Mejor valorados</option>
+          <option value="year">Más recientes</option>
+          <option value="title">Título (A–Z)</option>
+        </select>
+      </label>
+      <span id="catCount" style="color:var(--muted);font-size:.88rem;font-weight:600;margin-left:auto"></span>
+    </div>
+    <div class="grid" id="catGrid"></div>
+    <div class="empty" id="catEmpty" hidden><strong>Sin resultados</strong>Prueba con otro género, año o término de búsqueda.</div>
+  </section>

@@ -1,0 +1,57 @@
+<!-- PROFILE EDITOR -->
+<div class="overlay" id="profileEditor" role="dialog" aria-modal="true" aria-label="Editor de perfil">
+  <div class="modal small">
+    <div class="modal-body" style="padding-top:24px;position:relative">
+      <button class="x-btn" data-close-editor aria-label="Cerrar editor de perfil" style="top:10px;right:10px">✕</button>
+      <h2 id="peTitle" style="margin:0 30px 14px 0;font-size:1.45rem">Crear perfil</h2>
+      <div class="pe-preview" id="pePreview"></div>
+      <div class="field">
+        <label for="peName">Nombre del perfil</label>
+        <input type="text" id="peName" maxlength="24" placeholder="Ej. Antonio, Mamá, Niños…" autocomplete="off" />
+      </div>
+      <div class="field">
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:8px">Avatar</span>
+        <div class="avatar-grid" id="peAvatars"></div>
+      </div>
+      <div class="field">
+        <span style="display:block;font-weight:700;font-size:.9rem;margin-bottom:8px">Color</span>
+        <div class="color-row" id="peColors"></div>
+      </div>
+      <div class="field">
+        <label for="pePin">PIN del perfil (opcional)</label>
+        <input type="password" id="pePin" inputmode="numeric" autocomplete="off" placeholder="4 dígitos · vacío = sin PIN" maxlength="4" />
+        <p class="hint">Si pones un PIN, se pedirá cada vez que alguien entre a este perfil desde la pantalla de perfiles.</p>
+      </div>
+      <div class="field">
+        <label for="peMaxAge">Límite de edad del perfil</label>
+        <select id="peMaxAge">
+          <option value="">Sin límite de edad</option>
+          <option value="18">Hasta 18 años</option>
+          <option value="15">Hasta 15 años</option>
+          <option value="12">Hasta 12 años</option>
+          <option value="7">Hasta 7 años</option>
+          <option value="0">Solo todo público (0 años)</option>
+        </select>
+        <p class="hint">Los títulos cuya clasificación por edad (B, B15, C, TV-MA…) pida más edad que este límite no aparecen en el catálogo, las filas ni la búsqueda de este perfil. En modo infantil el límite queda fijo en 12 años.</p>
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <label class="switch-row">
+          <input type="checkbox" id="peKids" />
+          <span class="track" aria-hidden="true"></span>
+          <span><strong>Perfil infantil</strong><span>Solo contenido apto para niños: el contenido para adultos queda siempre oculto en este perfil.</span></span>
+        </label>
+        <label class="switch-row">
+          <input type="checkbox" id="peAdult" />
+          <span class="track" aria-hidden="true"></span>
+          <span><strong>Permitir contenido para adultos</strong><span>Este perfil podrá ver los títulos marcados como «solo adultos» cuando el catálogo los traiga.</span></span>
+        </label>
+      </div>
+      <p class="pe-error" id="peError" role="alert"></p>
+      <div class="btn-row">
+        <button class="btn btn-accent" id="peSave" style="min-height:46px;padding:10px 22px;font-size:.95rem">Guardar perfil</button>
+        <button class="btn btn-ghost" data-close-editor style="min-height:46px;padding:10px 20px;font-size:.95rem">Cancelar</button>
+      </div>
+      <button class="danger" id="peDelete" style="margin-top:18px;display:none">Eliminar este perfil</button>
+    </div>
+  </div>
+</div>

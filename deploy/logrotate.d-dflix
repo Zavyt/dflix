@@ -1,0 +1,11 @@
+# Instala como /etc/logrotate.d/dflix
+/var/log/dflix/*.log {
+	weekly
+	rotate 4
+	compress
+	delaycompress
+	missingok
+	notifempty
+	copytruncate
+	create 0640 dflix dflix
+}

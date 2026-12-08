@@ -1,0 +1,70 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — sección reproductor y reproductor popup */
+/* ---------- Sección VIDEO PLAYER ---------- */
+  .vp-band{position:relative;padding:72px 4vw 54px;overflow:hidden}
+  .vp-band::after{content:"";position:absolute;right:-18%;top:-40%;width:55%;height:150%;background:radial-gradient(circle,rgba(255,77,61,.20),transparent 65%);z-index:0;pointer-events:none}
+  .vp-in{position:relative;z-index:1;display:flex;gap:4vw;align-items:center;max-width:1180px;margin:0 auto}
+  .vp-card{position:relative;flex:1.5;min-width:0;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 22px 48px rgba(0,0,0,.55);aspect-ratio:16/8.4}
+  .vp-card img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .vp-card .vp-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%)}
+  .vp-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);width:62px;height:62px;min-height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
+  .vp-play svg{width:22px;height:22px;color:var(--accent);margin-left:3px}
+  .vp-play:hover{border-color:#fff}
+  .vp-prog{position:absolute;left:18px;right:18px;bottom:14px;display:flex;align-items:center;gap:12px;z-index:2}
+  .vp-prog .t{font-size:.78rem;color:#e8e8e8;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vp-prog .track{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+  .vp-prog .track i{display:block;height:100%;background:var(--accent)}
+  .vp-info{flex:1;min-width:230px}
+  .vp-info h2{font-family:var(--logo);font-size:clamp(2rem,3.6vw,3.1rem);line-height:1;margin:0 0 12px;letter-spacing:.03em}
+  .vp-info p{color:var(--muted);font-size:.95rem;margin:0;max-width:34ch}
+  .vp-float{position:absolute;top:-38px;right:6%;z-index:2;width:230px;border:0;background:var(--surface);border-radius:16px;overflow:hidden;padding:0;text-align:left;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .3s,box-shadow .3s}
+  .vp-float:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 24px 48px rgba(0,0,0,.6),0 10px 28px rgba(255,77,61,.2)}
+  .vp-float img{width:100%;height:104px;object-fit:cover}
+  .vp-float .vf-b{padding:9px 12px 11px}
+  .vp-float .vf-t{font-weight:800;font-size:.86rem;text-transform:uppercase}
+  .vp-float .vf-m{color:#bdbdbd;font-size:.76rem;margin-top:2px}
+
+/* Player */
+  .player{background:#050505;border-radius:28px;width:min(920px,100%);overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.55);contain:layout paint}
+  .player .stage{position:relative;aspect-ratio:16/9;background:#000}
+  .player .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+  .player .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:2}
+  .player .big-play{width:78px;height:78px;min-height:78px;border-radius:50%;border:0;background:var(--accent);color:#190706;font-size:1.7rem;padding:0 0 0 5px}
+  .player .big-play:hover{background:var(--accent-dark)}
+  .player .note{color:#d6d6d6;font-size:.9rem;max-width:46ch;margin:0}
+  .player .bar{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-2)}
+  .player .track{flex:1;height:6px;border-radius:4px;background:#2b2b2b;overflow:hidden}
+  .player .track i{display:block;height:100%;background:var(--accent);width:0%}
+  .player .time{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .player .bar button{background:var(--surface-2);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;min-height:40px}
+
+/* Tráiler (YouTube): popup ligero, sin blur propio, igual que el detalle */
+  .trailer-box{background:#050505;border-radius:28px;width:min(920px,100%);overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.55);contain:layout paint}
+  .trailer-head{display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--bg-2)}
+  .trailer-head h3{flex:1;margin:0;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trailer-head .x-btn{position:static;flex:none}
+  .trailer-stage{position:relative;aspect-ratio:16/9;background:#000}
+  .trailer-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .trailer-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;padding:20px;text-align:center}
+  .trailer-fallback{position:absolute;inset:0}
+  .trailer-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+  .trailer-fallback .tf-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.35))}
+  .trailer-fallback .tf-body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;padding:22px}
+  .trailer-fallback .tf-body strong{font-size:1.05rem}
+  .trailer-fallback .tf-body p{color:#dcdcdc;font-size:.9rem;margin:0;max-width:54ch}
+  .trailer-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:13px 18px;background:var(--bg-2);color:var(--muted);font-size:.85rem}
+  .trailer-meta:empty{display:none}
+  .tm-links{display:flex;gap:16px;flex-wrap:wrap}
+  .tm-links a{color:var(--accent);font-weight:700;text-decoration:none}
+  .tm-links a:hover{text-decoration:underline}
+  @media (max-width:640px){.trailer-fallback .tf-body{padding:16px}.trailer-fallback .tf-body strong{font-size:.95rem}.trailer-fallback .tf-body p{font-size:.8rem}}
+
+/* Bloque de tráiler dentro de la ficha de detalle */
+  .trailer-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;overflow:hidden;background:#000;padding:0;text-align:left;color:#fff}
+  .trailer-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+  .trailer-thumb .tt-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%)}
+  .trailer-thumb .tt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--accent);color:#190706;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(255,77,61,.35)}
+  .trailer-thumb .tt-play svg{width:22px;height:22px;margin-left:3px}
+  .trailer-thumb:hover .tt-play{background:#ff7a63}
+  .trailer-thumb .tt-lbl{position:absolute;left:14px;bottom:12px;font-weight:800;font-size:.9rem}
+  .trailer-status{color:var(--muted);font-size:.84rem;margin:9px 2px 0}

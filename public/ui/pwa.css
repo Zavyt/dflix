@@ -1,0 +1,8 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — PWA: botón flotante de instalación y estado de la app */
+  .pwa-state{color:var(--muted);font-size:.86rem;margin:10px 0 0;line-height:1.55}
+  .pwa-state b{color:var(--text)}
+  .install-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:110;background:var(--accent);color:#190706;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:.92rem;min-height:48px;box-shadow:0 14px 34px rgba(255,77,61,.4);display:none;align-items:center;gap:9px}
+  .install-fab.show{display:flex}
+  .install-fab svg{width:19px;height:19px}
+  @media (min-width:861px){.install-fab{bottom:26px}}

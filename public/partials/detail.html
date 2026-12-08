@@ -1,0 +1,62 @@
+<!-- DETAIL MODAL — ficha inmersiva estilo Dflix -->
+<div class="overlay detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Detalle del título">
+  <div class="modal detail-modal">
+    <div class="detail-hero">
+      <img class="bg" id="dBg" alt="" />
+      <div class="detail-trailer-bg" id="dTrailerBg" aria-hidden="true"></div>
+      <div class="detail-hero-shade"></div>
+      <div class="detail-hero-nav">
+        <button class="detail-icon-btn" data-close-detail aria-label="Volver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="detail-brand">DFLIX</span>
+        <button class="detail-icon-btn" data-close-detail aria-label="Cerrar detalle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="detail-hero-play">
+        <button class="detail-play" id="dPlayBig" aria-label="Reproducir">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+      </div>
+      <div class="detail-hero-copy">
+        <span class="detail-kicker" id="dKicker">Película</span>
+        <h2 id="dTitle">—</h2>
+        <div class="detail-meta" id="dMeta"></div>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <div class="detail-actions" id="dActions"></div>
+
+      <section class="detail-block" id="dCastBlock">
+        <div class="detail-block-head"><h3>Actores</h3><span>Reparto principal</span></div>
+        <div class="cast-row" id="dCast"></div>
+      </section>
+
+      <section class="detail-block detail-synopsis">
+        <div class="detail-block-head"><h3>Sinopsis</h3></div>
+        <p class="detail-overview" id="dOverview"></p>
+        <button type="button" class="detail-readmore" id="dReadMore" hidden>Leer más</button>
+        <p class="tagline" id="dTagline"></p>
+      </section>
+
+      <div id="dSeasons"></div>
+
+      <section class="detail-block">
+        <div class="detail-block-head"><h3>Tu calificación</h3></div>
+        <div class="stars" id="dStars" aria-label="Calificar título"></div>
+      </section>
+
+      <section class="detail-block">
+        <div class="detail-block-head"><h3>Más información</h3></div>
+        <div class="facts" id="dFacts"></div>
+      </section>
+
+      <section class="detail-block detail-related" id="dRelatedBlock">
+        <div class="detail-block-head"><h3>Popular</h3><span>Más títulos de Dflix</span></div>
+        <div class="detail-related-row" id="dRelated"></div>
+      </section>
+    </div>
+  </div>
+</div>

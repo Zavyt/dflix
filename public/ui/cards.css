@@ -1,0 +1,43 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — filas y tarjetas */
+/* ---------- Rows & cards ---------- */
+  .row-block{margin-top:34px}
+  .row-head{display:flex;align-items:center;gap:14px;padding:0 4vw;margin-bottom:13px}
+  .row-head h2{font-size:1.2rem;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.2;padding-left:0}
+  .row-head span.sub{color:var(--muted-2);font-size:.84rem;font-weight:600}
+  .see-all{margin-left:auto;border:0;background:transparent;color:var(--accent);font-size:.82rem;font-weight:700;padding:6px 2px;min-height:36px;border-radius:8px}
+  .see-all:hover{color:#ff9a82;transform:translateX(2px)}
+  .row-nav{display:flex;gap:6px}
+  .row-nav button{width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.05rem;line-height:1;padding:0;transition:all .2s}
+  .row-nav button:hover{border-color:var(--accent);background:var(--accent);color:#190706;transform:scale(1.08)}
+  .see-all + .row-nav{margin-left:0}
+  @media (max-width:380px){
+    .row-head{flex-wrap:wrap;gap:8px 10px}
+    .row-head h2{font-size:1.05rem}
+    .see-all{font-size:.78rem;padding:5px 10px;min-height:34px}
+    .row-nav{margin-left:auto}
+  }
+  .scroller{display:flex;gap:14px;overflow-x:auto;padding:14px 4vw 20px;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
+  .scroller::-webkit-scrollbar{display:none}
+  .card{flex:0 0 auto;display:flex;flex-direction:column;width:clamp(112px,36vw,148px);scroll-snap-align:start;background:transparent;border:0;padding:0;text-align:left;color:var(--text);border-radius:16px;transition:transform .3s cubic-bezier(.2,.7,.3,1.1)}
+  .card .poster{display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:2/3;background:linear-gradient(150deg,#26191b,#0c090a);box-shadow:0 12px 28px rgba(0,0,0,.5);transition:box-shadow .35s,outline-color .35s;outline:1px solid transparent;outline-offset:-1px;isolation:isolate}
+  .card .poster::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);width:46px;height:46px;border-radius:50%;background:var(--accent);color:#190706;display:flex;align-items:center;justify-content:center;font-size:.9rem;opacity:0;transition:opacity .25s,transform .25s;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.5);padding-left:3px}
+  .card .poster img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform .5s ease}
+  .card .poster--empty{background:linear-gradient(145deg,#2a191c,#0d090a 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.03);z-index:2}
+  .card:hover .poster,.card:focus-visible .poster{box-shadow:0 20px 38px rgba(0,0,0,.65),0 0 0 1px rgba(255,77,61,.6);outline-color:var(--accent)}
+  .card:hover .poster::after,.card:focus-visible .poster::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .card:hover .poster img,.card:focus-visible .poster img{transform:scale(1.1)}
+  .card .rank{position:absolute;top:8px;left:8px;background:var(--accent);color:#190706;font-weight:800;font-size:.74rem;border-radius:7px;padding:3px 8px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .card .type{position:absolute;top:8px;right:8px;background:rgba(10,7,8,.72);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.56rem;letter-spacing:.07em;text-transform:uppercase;border-radius:6px;padding:3px 7px;z-index:2;backdrop-filter:blur(6px)}
+  .card:not(.wide) .type,.detail-related-row .card .type{display:none}
+  .card .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2}
+  .card .prog i{display:block;height:100%;background:var(--accent)}
+  .card h3{font-size:clamp(.8rem,3.4vw,.9rem);margin:9px 2px 2px;font-weight:700;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;color:#f5ece9}
+  .card .sub{color:var(--muted);font-size:.8rem;margin:0 2px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .card .sub .score{color:var(--gold);font-weight:800}
+  .card .sub .badge{border:1px solid #6d6d6d;border-radius:3px;padding:0 5px;font-size:.68rem;color:#e6e6e6}
+  .card.wide{width:clamp(188px,60vw,232px)}
+  .card.wide .poster{aspect-ratio:16/9;border-radius:18px}
+  .card.wide .poster img{object-position:center 22%;border-radius:inherit}
+  .card.wide h3{min-height:0;-webkit-line-clamp:2}

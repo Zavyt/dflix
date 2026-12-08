@@ -1,0 +1,39 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — bandeja de avisos (campana en la barra superior y panel) */
+  .bell-btn{position:relative;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#e8e8e8;display:flex;align-items:center;justify-content:center;padding:0;flex:none;transition:border-color .2s,background .2s}
+  .bell-btn:hover{border-color:#fff;color:#fff}
+  .bell-btn svg{width:19px;height:19px}
+  .bell-badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:999px;background:var(--accent);color:#190706;font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #0d090a;box-shadow:0 4px 10px rgba(255,77,61,.45)}
+  .bell-badge[hidden]{display:none}
+
+  .notif-panel{position:fixed;top:calc(var(--topbar) + 12px + env(safe-area-inset-top,0px));right:calc(4vw + env(safe-area-inset-right,0px));width:min(392px,94vw);max-height:min(72vh,560px);background:var(--bg-2);border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:95;display:none;flex-direction:column;overflow:hidden}
+  .notif-panel.open{display:flex;animation:drawerIn .24s ease}
+  .notif-head{display:flex;align-items:center;gap:10px;padding:15px 18px 11px}
+  .notif-head h3{margin:0;font-size:1.05rem;flex:1}
+  .notif-head .np-count{color:var(--accent);font-size:.8rem;font-weight:800}
+  .notif-head button{background:transparent;border:0;color:var(--muted);font-size:.8rem;font-weight:700;padding:6px 8px;min-height:34px}
+  .notif-head button:hover{color:var(--accent)}
+  .notif-list{overflow-y:auto;padding:2px 10px 10px;display:grid;gap:4px}
+  .notif-item{display:flex;gap:12px;padding:11px 10px;border-radius:16px;position:relative}
+  .notif-item:hover{background:rgba(255,255,255,.04)}
+  .notif-item.unread{background:rgba(255,77,61,.07)}
+  .notif-item.unread::after{content:"";position:absolute;top:15px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .notif-ico{width:40px;height:40px;min-height:40px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none}
+  .notif-txt{min-width:0;flex:1;padding-right:12px}
+  .notif-txt strong{display:block;font-size:.92rem;line-height:1.3}
+  .notif-txt p{margin:2px 0 0;color:var(--muted);font-size:.83rem;line-height:1.45}
+  .notif-txt time{display:block;margin-top:4px;color:var(--muted-2);font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .notif-empty{padding:26px 20px 30px;text-align:center;color:var(--muted);font-size:.9rem}
+  .notif-empty strong{display:block;color:var(--text);font-size:1rem;margin-bottom:5px}
+  .notif-foot{border-top:1px solid var(--line-soft);padding:11px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .notif-foot p{margin:0;color:var(--muted-2);font-size:.76rem;flex:1;min-width:170px;line-height:1.45}
+  .notif-foot .btn{min-height:38px;padding:7px 15px;font-size:.84rem}
+  @media (max-width:640px){
+    .notif-panel{right:calc(3vw + env(safe-area-inset-right,0px));left:calc(3vw + env(safe-area-inset-left,0px));width:auto}
+  }
+  @media (max-width:380px){
+    .notif-head{flex-wrap:wrap;row-gap:4px}
+    .notif-head h3{flex:1 1 100%}
+    .notif-head button{padding:5px 7px;font-size:.76rem}
+    .notif-foot p{min-width:0}
+  }

@@ -1,0 +1,27 @@
+<!-- PROFILE DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Perfil local">
+  <button class="x-btn" data-close-profile aria-label="Cerrar perfil" style="position:absolute">✕</button>
+  <h2>Mi perfil</h2>
+  <p style="color:var(--muted);margin:0;font-size:.88rem">Perfil activo de tu cuenta local: se guarda únicamente en este navegador.</p>
+  <div class="who">
+    <span class="avatar-btn" id="drawerAvatar">🦊</span>
+    <div>
+      <strong id="drawerName" style="font-size:1.1rem">Antonio</strong><br />
+      <span style="color:var(--muted);font-size:.85rem" id="drawerPlan">Cuenta local · Sin servidor</span>
+    </div>
+  </div>
+  <div style="display:grid;gap:9px">
+    <button class="btn btn-accent" id="editProfileBtn" style="min-height:46px;padding:10px 20px;font-size:.95rem;width:100%;justify-content:center">Editar este perfil</button>
+    <button class="btn btn-outline" id="switchProfileBtn" style="min-height:46px;padding:10px 20px;font-size:.95rem;width:100%;justify-content:center">Cambiar de perfil</button>
+    <button class="btn btn-outline" data-open-settings style="min-height:46px;padding:10px 20px;font-size:.95rem;width:100%;justify-content:center">Configuración de la cuenta</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat"><b id="stWatch">0</b><span>Ver después</span></div>
+    <div class="stat"><b id="stFav">0</b><span>Favoritos</span></div>
+    <div class="stat"><b id="stHist">0</b><span>En historial</span></div>
+    <div class="stat"><b id="stRated">0</b><span>Calificados</span></div>
+  </div>
+  <button class="danger" id="wipeBtn">Borrar todos mis datos locales</button>
+  <p style="color:var(--muted-2);font-size:.78rem;margin-top:12px">Esto elimina la cuenta, los perfiles, las listas, los historiales y las calificaciones guardadas en este navegador.</p>
+</aside>

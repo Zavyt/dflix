@@ -1,0 +1,83 @@
+<!-- Dflix — Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25
+     Página principal: esqueleto con includes. El servidor (Bun + Elysia)
+     compone public/partials/*.html y le incrusta el catálogo con SSR
+     (window.__DFLIX_SSR__) antes de servirla. -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="author" content="Antonio Mirabal" />
+<meta name="description" content="Dflix — catálogo de películas, series y anime. No alojamos ningún contenido en nuestros servidores." />
+<meta name="theme-color" content="#000000" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Dflix" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+<title>Dflix — Películas, series y anime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+<link rel="dns-prefetch" href="https://image.tmdb.org" />
+<link rel="preconnect" href="https://www.youtube-nocookie.com" />
+<link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="ui/base.css?v=40" />
+<link rel="stylesheet" href="ui/topbar.css?v=40" />
+<link rel="stylesheet" href="ui/hero.css?v=40" />
+<link rel="stylesheet" href="ui/logo.css?v=40" />
+<link rel="stylesheet" href="ui/carousel.css?v=40" />
+<link rel="stylesheet" href="ui/timeline.css?v=40" />
+<link rel="stylesheet" href="ui/player.css?v=40" />
+<link rel="stylesheet" href="ui/cards.css?v=40" />
+<link rel="stylesheet" href="ui/keep-watching.css?v=40" />
+<link rel="stylesheet" href="ui/catalog.css?v=40" />
+<link rel="stylesheet" href="ui/footer.css?v=40" />
+<link rel="stylesheet" href="ui/menus.css?v=40" />
+<link rel="stylesheet" href="ui/navbar.css?v=40" />
+<link rel="stylesheet" href="ui/responsive.css?v=40" />
+<link rel="stylesheet" href="ui/detail.css?v=40" />
+<link rel="stylesheet" href="ui/profiles.css?v=40" />
+<link rel="stylesheet" href="ui/tv.css?v=40" />
+<link rel="stylesheet" href="ui/settings.css?v=40" />
+<link rel="stylesheet" href="ui/videojs.css?v=40" />
+<link rel="stylesheet" href="ui/rating.css?v=40" />
+<link rel="stylesheet" href="ui/notifications.css?v=40" />
+<link rel="stylesheet" href="ui/pwa.css?v=40" />
+</head>
+<body>
+
+<!-- Pantalla de perfiles, topbar y bandeja de avisos -->
+<!-- @include partials/profiles.html -->
+<!-- @include partials/topbar.html -->
+<!-- @include partials/notifications.html -->
+
+<!-- Vistas principales -->
+<main id="main">
+  <!-- @include partials/home.html -->
+  <!-- @include partials/catalog.html -->
+  <!-- @include partials/list.html -->
+  <!-- @include partials/tv.html -->
+  <!-- @include partials/settings.html -->
+</main>
+
+<!-- Pie de página y navegación móvil -->
+<!-- @include partials/footer.html -->
+<!-- @include partials/navbar.html -->
+
+<!-- Popups: detalle, reproductor, tráiler, perfiles y avisos -->
+<!-- @include partials/detail.html -->
+<!-- @include partials/player.html -->
+<!-- @include partials/trailer.html -->
+<!-- @include partials/profile-editor.html -->
+<!-- @include partials/profile-drawer.html -->
+<!-- @include partials/shell-extras.html -->
+
+<!-- Scripts -->
+<!-- @include partials/scripts.html -->
+</body>
+</html>

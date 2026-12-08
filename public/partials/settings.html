@@ -1,0 +1,60 @@
+  <!-- CONFIGURACIÓN DE LA CUENTA -->
+  <section id="view-settings" hidden>
+    <div class="view-head">
+      <h1>Configuración de la cuenta</h1>
+      <p>Ajustes generales de tu cuenta local de Dflix: nombre, PIN, perfiles, permisos y avisos. Todo se guarda solo en este navegador.</p>
+    </div>
+    <div class="set-wrap">
+      <section class="set-card" aria-label="Cuenta">
+        <h3>Cuenta</h3>
+        <p>El nombre de la cuenta y su PIN opcional. El PIN se pide una vez por sesión al entrar a esta sección.</p>
+        <div class="field" style="margin-bottom:12px">
+          <label for="accName">Nombre de la cuenta</label>
+          <div class="set-inline">
+            <input type="text" id="accName" maxlength="40" placeholder="Nombre de la cuenta" />
+            <button class="btn btn-accent" id="accSaveName" style="min-height:46px;padding:10px 20px;font-size:.95rem">Guardar</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="accPin">PIN de la cuenta (4 dígitos, opcional)</label>
+          <div class="set-inline">
+            <input type="password" id="accPin" inputmode="numeric" autocomplete="off" placeholder="Sin PIN" maxlength="4" />
+            <button class="btn btn-ghost" id="accSavePin" style="min-height:46px;padding:10px 20px;font-size:.95rem">Guardar PIN</button>
+          </div>
+          <p class="hint" id="accPinState"></p>
+        </div>
+      </section>
+
+      <section class="set-card" aria-label="Perfiles">
+        <h3>Perfiles</h3>
+        <p>Hasta 5 perfiles, cada uno con su nombre, avatar, PIN y permisos. Desde aquí puedes cambiar de perfil o editar cualquiera.</p>
+        <div id="setProfiles"></div>
+      </section>
+
+      <section class="set-card" aria-label="Contenido para adultos">
+        <h3>Contenido para adultos</h3>
+        <p id="setAdultLbl">Permiso del perfil activo.</p>
+        <p>Además, cada perfil tiene su <b>límite de edad</b>: se ajusta al editar el perfil (en la lista de arriba) y oculta los títulos cuya clasificación por edad pida más edad que ese límite.</p>
+        <label class="switch-row">
+          <input type="checkbox" id="setAdult" />
+          <span class="track" aria-hidden="true"></span>
+          <span><strong>Mostrar contenido para adultos en este perfil</strong><span>Si está apagado, los títulos marcados como «solo adultos» no aparecen en el catálogo, las filas ni la búsqueda de este perfil.</span></span>
+        </label>
+      </section>
+
+      <section class="set-card" aria-label="Avisos">
+        <h3>Avisos</h3>
+        <p>Los avisos de Dflix se guardan en la bandeja de la campanita, en este navegador, y siguen ahí aunque vuelvas días después.</p>
+        <div class="set-inline">
+          <button class="btn btn-ghost" id="notifPermBtn2" style="min-height:46px;padding:10px 20px;font-size:.95rem">Activar avisos del sistema</button>
+        </div>
+        <p class="pwa-state" id="notifPermState"></p>
+      </section>
+
+      <section class="set-card set-danger" aria-label="Borrar datos">
+        <h3>Datos locales</h3>
+        <p>Borra la cuenta, los perfiles, las listas, el historial y las calificaciones guardados en este navegador. No se puede deshacer.</p>
+        <button class="danger" id="wipeBtn2" style="width:auto;padding:10px 22px">Borrar todos mis datos locales</button>
+      </section>
+    </div>
+  </section>

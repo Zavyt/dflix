@@ -1,0 +1,79 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — responsive y movimiento reducido */
+@media (max-width:1080px){
+    .ep-panel{display:none}
+    .hero-center{display:none}
+    .vp-float{display:none}
+  }
+  @media (max-width:900px){
+    main{padding-bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom,0px))}
+    /* La barra inferior flota como una píldora: deja aire a los lados y
+       abajo, con fondo difuminado para que el contenido se vea detrás. */
+    footer{padding-bottom:calc(var(--nav-h) * 1.5 + env(safe-area-inset-bottom,0px))}
+    .topbar{padding:0 calc(14px + env(safe-area-inset-right,0px)) 0 calc(14px + env(safe-area-inset-left,0px));gap:10px}
+    .topbar .m-logo{font-size:1.6rem;flex:0 0 auto}
+    .top-links{display:none}
+    .pill-btn .lbl{display:none}
+    .pill-btn{padding:8px 2px;flex:0 0 auto}
+    .login-btn{padding:8px 13px;flex:0 0 auto}
+    .searchbox{width:auto;flex:1 1 auto;min-width:0}
+    .searchbox input{width:auto;opacity:1}
+    /* En móvil se descuenta la barra de navegación fija inferior para
+       que las pestañas del héroe (Resumen / Episodios / Detalles),
+       pegadas al fondo del héroe, queden visibles y tocables. */
+    .hero{margin:0;width:100%;height:calc(100svh - 66px);height:calc(100dvh - 66px);min-height:520px;border-radius:0}
+    .hero-body{padding:96px 18px 70px}
+    .hero-tabs{left:18px;gap:18px}
+    .hero-dots{display:none}
+    .orig-band{padding:40px 14px 84px}
+    .orig-head{flex-direction:column;gap:12px}
+    .orig-panel{padding:16px 14px 0}
+    .orig-card{width:118px}
+    .orig-card.big{width:132px}
+    .orig-search{margin-left:0}
+    .orig-search input{width:120px}
+    .vp-band{padding:56px 14px 20px}
+    .vp-in{flex-direction:column;align-items:stretch;gap:22px}
+    .kw{padding:40px 14px 48px}
+    .kw-card{flex-direction:column}
+    .kw-info{padding:22px 18px 26px}
+    .row-head,.view-head,.filters,.chips,.tabs{padding-left:16px;padding-right:16px}
+    .scroller,.grid{padding-left:16px;padding-right:16px}
+    .empty{margin-left:16px;margin-right:16px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .modal-body .cols{grid-template-columns:1fr}
+    .modal-hero .mh-body{left:16px}
+    .modal-body{padding:18px 16px 24px}
+    .bottomnav{
+      display:flex;position:fixed;z-index:70;
+      left:calc(14px + env(safe-area-inset-left,0px));
+      right:calc(14px + env(safe-area-inset-right,0px));
+      bottom:calc(14px + env(safe-area-inset-bottom,0px));
+      gap:2px;padding:6px 8px;
+      background:rgba(20,14,15,.72);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      box-shadow:0 14px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+      backdrop-filter:blur(22px) saturate(165%);
+      -webkit-backdrop-filter:blur(22px) saturate(165%);
+    }
+    .bottomnav button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.6rem;font-weight:700;line-height:1.1;padding:6px 2px;min-height:48px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
+    .bottomnav button svg{width:20px;height:20px;flex:none}
+    .bottomnav button.active{color:#fff;background:rgba(255,255,255,.09)}
+    .bottomnav button.active svg{color:var(--accent)}
+    .toast{bottom:calc(var(--nav-h) + 38px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-width:380px){
+    .bottomnav{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px 6px}
+    .bottomnav button{font-size:.54rem;padding:5px 1px;min-height:44px;gap:1px}
+    .bottomnav button svg{width:18px;height:18px}
+  }
+  @media (max-width:300px){
+    /* En pantallas de 280 px «TV en vivo» necesita un punto menos de
+       letra y algo más de ancho para no quedar cortado. */
+    .bottomnav{padding:5px 4px;gap:1px}
+    .bottomnav button{font-size:.5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }

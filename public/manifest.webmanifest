@@ -1,0 +1,38 @@
+{
+  "author": "Antonio Mirabal",
+  "background_color": "#000000",
+  "categories": [
+    "entertainment"
+  ],
+  "description": "Catálogo de películas, series y anime con reproductor Video.js, perfiles locales y TV en vivo. Dflix no aloja ningún contenido en sus servidores.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "assets/icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "assets/icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "assets/icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "es-MX",
+  "name": "Dflix — Películas, series y anime",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Dflix",
+  "start_url": "/",
+  "theme_color": "#000000"
+}

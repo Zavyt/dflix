@@ -1,0 +1,18 @@
+{
+  // Dflix · Configuración de TypeScript
+  // Autor: Antonio Mirabal · Creado: 2026-11-25
+  // Revisa solo el servidor (src/). El frontend (public/js) es
+  // JavaScript clásico sin tipos y no pasa por tsc.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["bun"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src"]
+}

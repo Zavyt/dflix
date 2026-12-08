@@ -1,0 +1,87 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — menús: popup de detalle, formularios, panel de perfil y avisos */
+/* ---------- Modal / drawer ---------- */
+  /* Sin blur a pantalla completa: en móviles y equipos modestos el
+     backdrop-filter obligaba a recomponer toda la página en cada frame.
+     El fondo semitransparente ya oculta el contenido de atrás. */
+  .overlay{position:fixed;inset:0;background:rgba(4,8,7,.9);z-index:80;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:calc(26px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+  .overlay.open{display:flex}
+  .modal{background:var(--bg-2);border:1px solid rgba(255,255,255,.14);border-radius:28px;width:min(880px,100%);overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55);contain:layout paint}
+  .modal.small{width:min(560px,100%)}
+  /* Rendimiento del popup: con un popup abierto se apagan los blur y
+     animaciones de la página de fondo, que ya no se ve. Antes el overlay
+     (blur 14px + saturate) y la tarjeta (blur 22px + saturate) se
+     recalculaban en cada frame al hacer scroll dentro del popup y
+     saturaban la GPU del teléfono. Ahora solo hay un blur ligero en
+     escritorio, ninguno en móvil, y la tarjeta es opaca. */
+  body:has(.overlay.open) .topbar,body:has(.overlay.open) .searchbox,body:has(.overlay.open) .ep-season,body:has(.overlay.open) .ep-card,body:has(.overlay.open) .hero-timeline{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body:has(.overlay.open) main,body:has(.overlay.open) footer,body:has(.overlay.open) .topbar{animation-play-state:paused}
+  /* Mientras hay un popup, la página de fondo no se pinta. Es el ahorro
+     más grande en equipos lentos: no se recalcula ni repinta el inicio
+     entero (héroe + cientos de tarjetas) detrás del modal. */
+  body:has(.overlay.open) main,body:has(.overlay.open) footer,body:has(.overlay.open) .topbar,body:has(.overlay.open) .bottomnav{visibility:hidden}
+  body:has(.overlay.open) .hero-bg,body:has(.overlay.open) .card,body:has(.overlay.open) .orig-card{transition:none!important}
+  @media (max-width:900px){.overlay{background:rgba(4,8,7,.94)}}
+  @media (max-width:480px){
+    /* En teléfonos estrechos el logo/título y los botones no caben en
+       una franja de 16:8.2; se reserva una altura mínima para que el
+       título no quede recortado por arriba. */
+    #detailOverlay .modal-hero{aspect-ratio:auto;min-height:220px}
+    #detailOverlay .mh-body{left:14px;right:54px;bottom:14px}
+    #detailOverlay .mh-body .btn{padding:9px 13px;font-size:.86rem;min-height:42px}
+    #detailOverlay .mh-body .btn-icon{width:42px;height:42px;min-height:42px}
+  }
+  .modal-hero{position:relative;aspect-ratio:16/8.2;min-height:150px;background:#000;overflow:hidden}
+  .modal-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .modal-hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg-2) 2%,transparent 55%),linear-gradient(90deg,rgba(0,0,0,.75),transparent 60%)}
+  .modal-hero .mh-body{position:absolute;left:26px;right:70px;bottom:18px;z-index:2}
+  .modal-hero h2{font-size:clamp(1.5rem,3.6vw,2.4rem);margin:0 0 10px;line-height:1.1;font-weight:800;text-transform:uppercase}
+  .x-btn{position:absolute;top:14px;right:14px;z-index:5;width:42px;height:42px;min-height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.85);color:#fff;font-size:1.15rem;line-height:1;padding:0}
+  .x-btn:hover{background:var(--accent)}
+  .modal-body{padding:20px 26px 28px}
+  .modal-body .cols{display:grid;grid-template-columns:1.9fr 1fr;gap:26px}
+  .modal-body p.overview{margin:4px 0 0;color:#e2e2e2;font-size:.99rem}
+  .facts{color:var(--muted);font-size:.88rem;display:grid;gap:9px}
+  .facts b{color:var(--muted-2);font-weight:600;display:block;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase}
+  .stars{display:flex;gap:4px;align-items:center;margin-top:6px}
+  .stars button{background:none;border:0;font-size:1.45rem;line-height:1;color:#3a3a3a;padding:4px;min-height:40px;min-width:40px}
+  .stars button.on{color:var(--gold)}
+  .stars span{color:var(--muted);font-size:.82rem;margin-left:6px}
+  .tagline{color:var(--muted);font-style:italic;margin:0 0 4px}
+
+/* Forms (config / profile) */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .field .hint{color:var(--muted);font-size:.82rem;margin-top:5px}
+  .field input[type="text"],.field input[type="password"]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:11px 13px;font-size:.95rem;min-height:46px}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-card{flex:1;min-width:200px;border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;background:var(--surface)}
+  .radio-card input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+  .radio-card strong{display:block;font-size:.94rem}
+  .radio-card span{color:var(--muted);font-size:.82rem}
+  .status{border-radius:9px;padding:11px 14px;font-size:.88rem;margin-top:12px;display:none}
+  .status.show{display:block}
+  .status.ok{background:rgba(47,191,113,.13);border:1px solid rgba(47,191,113,.45);color:#b9ecd2}
+  .status.err{background:rgba(255,90,90,.13);border:1px solid rgba(255,90,90,.55);color:#ffc9c9}
+  .status.info{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+  pre.json{background:#070707;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.72rem;line-height:1.55;max-height:320px;overflow:auto;color:#b8c6d4;white-space:pre}
+  code.k{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.82em}
+  .lib-list{color:var(--muted);font-size:.9rem;display:grid;gap:7px;margin:0;padding-left:18px}
+  .lib-list b{color:var(--text)}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,92vw);background:var(--bg-2);border-left:1px solid var(--line);z-index:90;display:none;padding:calc(22px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) 22px;overflow-y:auto}
+  .drawer.open{display:block;animation:drawerIn .28s ease}
+  @keyframes drawerIn{from{transform:translateX(48px);opacity:.3}to{transform:none;opacity:1}}
+  .drawer h2{margin:0 0 4px;font-size:1.3rem}
+  .drawer .who{display:flex;gap:14px;align-items:center;margin:16px 0 20px}
+  .drawer .who .avatar-btn{width:58px;height:58px;min-height:58px;font-size:1.35rem;border-radius:50%}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .stat{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:13px}
+  .stat b{font-size:1.35rem;display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.78rem;font-weight:600}
+  .danger{border:1px solid rgba(255,90,90,.55);color:#ff9d9d;background:rgba(255,90,90,.08);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;width:100%}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:85;display:none}
+  .scrim.open{display:block}
+
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#0a0a0a;font-weight:700;font-size:.92rem;border-radius:999px;padding:12px 22px;z-index:120;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:calc(92vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}

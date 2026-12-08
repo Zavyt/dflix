@@ -1,0 +1,19 @@
+/* Dflix · Autor: Antonio Mirabal · Creado: 2026-11-24 · Migrado a Bun + Elysia: 2026-11-25 */
+/* Dflix — bloque Sigue viendo */
+/* ---------- Keep watching (bloque final del diseño) ---------- */
+  .kw{padding:56px 4vw 64px}
+  .kw-in{max-width:1180px;margin:0 auto}
+  .kw h2{font-size:1.16rem;margin:0 0 16px;font-weight:800;border-left:4px solid var(--accent);padding-left:11px}
+  .kw-card{display:flex;gap:0;background:#101010;border:1px solid var(--line-soft);border-radius:22px;overflow:hidden}
+  .kw-media{position:relative;flex:1.35;min-width:0;aspect-ratio:16/8.6;background:#000}
+  .kw-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .kw-media .vp-play{transform:translate(-50%,-50%)}
+  .kw-prog{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:center;gap:11px;z-index:2}
+  .kw-prog .t{font-size:.76rem;color:#eee;font-variant-numeric:tabular-nums}
+  .kw-prog .track{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+  .kw-prog .track i{display:block;height:100%;background:var(--accent)}
+  .kw-info{flex:1;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;min-width:260px}
+  .kw-info .kw-k{font-size:.72rem;font-weight:800;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .kw-info h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:6px 0 8px;text-transform:uppercase;line-height:1.05}
+  .kw-info .new-b{display:inline-block;background:var(--accent);color:#190706;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.05em;vertical-align:2px;margin-right:8px}
+  .kw-info p{color:#c9c9c9;font-size:.93rem;margin:12px 0 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}

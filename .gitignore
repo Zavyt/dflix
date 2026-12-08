@@ -1,0 +1,20 @@
+# Dflix · Archivos que no se suben al repositorio
+# Autor: Antonio Mirabal · Creado: 2026-11-25
+
+# Dependencias instaladas con bun install
+node_modules/
+
+# Variables de entorno reales (con la clave de TMDB). NUNCA se comparten.
+.env
+.env.local
+
+# Archivos del sistema y del editor
+.DS_Store
+*.log
+
+# Perfil y temporales del navegador de respaldo (Playwright)
+.browser-profile/
+.browser-profile-*/
+
+# Caché temporal de conversiones H.264 (si se configura dentro del proyecto)
+.cache/
