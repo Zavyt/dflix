@@ -72,7 +72,7 @@ export interface CatalogPayload {
   provider: string | null;
   results: CatalogItem[];
   categories: CatalogCategory[];
-  source: "provider" | "none";
+  source: "provider" | "tmdb" | "none";
   generatedAt: string;
 }
 
@@ -442,6 +442,30 @@ export async function getCatalogHome(preferred?: string): Promise<CatalogPayload
         );
       }
     }
+    // Sin provider: la home se arma con TMDB (tendencias y populares).
+    // Así Vercel muestra contenido aunque el portal no responda.
+    try {
+      const tmdbCategories = await tmdbHomeCategories();
+      if (tmdbCategories.length > 0) {
+        return cacheSet(
+          homeCache,
+          key,
+          {
+            provider: "TMDB",
+            results: flatten(tmdbCategories),
+            categories: tmdbCategories,
+            source: "tmdb" as const,
+            generatedAt: new Date().toISOString(),
+          },
+          HOME_TTL,
+        );
+      }
+    } catch (error) {
+      console.warn(
+        "[dflix] home de TMDB no disponible:",
+        (error as Error).message,
+      );
+    }
     return cacheSet(
       homeCache,
       key,
@@ -559,6 +583,91 @@ async function tmdbIndex(): Promise<TmdbIndexEntry[]> {
   }
   tmdbIndexCache = { at: Date.now(), entries };
   return entries;
+}
+
+/** Convierte un título normalizado de TMDB en una ficha de catálogo. */
+function tmdbToCatalogItem(tmdb: any): CatalogItem {
+  const mediaType: CatalogMediaType =
+    tmdb.media_type === "anime" ? "anime" : tmdb.media_type === "tv" ? "tv" : "movie";
+  return {
+    id: `tmdb:${tmdb.id}`,
+    media_type: mediaType,
+    title: tmdb.title || "Sin título",
+    original_title: tmdb.original_title || tmdb.title || "Sin título",
+    overview: tmdb.overview || null,
+    tagline: tmdb.tagline || "",
+    year: tmdb.year ?? null,
+    release_date: tmdb.release_date || null,
+    runtime: tmdb.runtime ?? null,
+    rating: tmdb.rating ?? null,
+    vote_average: tmdb.vote_average || 0,
+    vote_count: tmdb.vote_count || 0,
+    popularity: tmdb.popularity || 0,
+    genres: Array.isArray(tmdb.genres) ? tmdb.genres : [],
+    cast: [],
+    poster_path: tmdb.poster_path || null,
+    backdrop_path: tmdb.backdrop_path || null,
+    featured: false,
+    provider: "tmdb",
+    provider_id: String(tmdb.id),
+    seasons: tmdb.seasons ?? undefined,
+    episodes: tmdb.episodes ?? undefined,
+    metadata_source: "tmdb",
+    tmdb_id: tmdb.id ?? null,
+    fromProvider: true,
+  };
+}
+
+/** Home de TMDB (una sola descarga cada 10 min), para cuando el provider no responde. */
+let tmdbHomeCache: { at: number; categories: CatalogCategory[] } | null = null;
+
+async function tmdbHomeCategories(): Promise<CatalogCategory[]> {
+  if (!tmdbConfigured()) return [];
+  if (tmdbHomeCache && Date.now() - tmdbHomeCache.at < TMDB_INDEX_TTL) {
+    return tmdbHomeCache.categories;
+  }
+
+  const lists: Array<[string, number, string]> = [
+    ["/trending/all/week", 1, "Tendencias"],
+    ["/movie/popular", 1, "Películas populares"],
+    ["/tv/popular", 1, "Series populares"],
+    ["/movie/top_rated", 1, "Películas mejor valoradas"],
+    ["/tv/top_rated", 1, "Series mejor valoradas"],
+  ];
+  const settled = await Promise.allSettled(
+    lists.map(async ([path, page, name]) => {
+      const data = await tmdbFetch(path, { page });
+      const items = (Array.isArray(data?.results) ? data.results : [])
+        .map((raw: any) => normalizeTmdb(raw))
+        .filter((item: any) => item.poster_path)
+        .slice(0, 20)
+        .map((item: any) => tmdbToCatalogItem(item));
+      return { name, items };
+    }),
+  );
+
+  const categories: CatalogCategory[] = [];
+  for (const result of settled) {
+    if (result.status !== "fulfilled") continue;
+    if (!result.value.items.length) continue;
+    categories.push({ name: result.value.name, items: result.value.items });
+  }
+
+  // Anime: se saca de lo ya descargado (tendencias y series).
+  const seenAnime = new Set<string>();
+  const animeItems = categories
+    .flatMap((category) => category.items)
+    .filter((item) => item.media_type === "anime")
+    .filter((item) => {
+      if (seenAnime.has(item.id)) return false;
+      seenAnime.add(item.id);
+      return true;
+    })
+    .slice(0, 20);
+  if (animeItems.length >= 3) categories.push({ name: "Anime", items: animeItems });
+
+  tmdbHomeCache = { at: Date.now(), categories };
+  return categories;
 }
 
 /** Busca en el índice de TMDB la ficha que corresponde a un título del provider. */
