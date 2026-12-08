@@ -23,7 +23,7 @@ export class SaveFilesExtractor extends Extractor {
 
   async extract(link: string): Promise<Video> {
     const url = new URL(link);
-    const segments = url.pathname.split("/").filter((segment) => segment.length > 0);
+    const segments = url.pathname.split("/").filter((segment : string) => segment.length > 0);
     if (segments.length === 0) throw new Error("File code not found in URL");
 
     const fileCode = segments[segments.length - 1].split("?")[0].trim();
