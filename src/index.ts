@@ -176,7 +176,7 @@ function dashboardAllowed(request: Request): boolean {
 
 /** Código HTTP real de una respuesta de Elysia (Response o set.status). */
 function responseStatus(value: unknown, set: { status?: unknown }): number {
-  if (value instanceof Response) return value.status;
+  if (value instanceof Response) return (value as Response).status;
   const status = Number(set?.status);
   return Number.isFinite(status) && status >= 100 && status <= 599 ? status : 200;
 }
