@@ -28,12 +28,12 @@ export class HexloadExtractor extends Extractor {
 
   async extract(link: string): Promise<Video> {
     const url = new URL(link);
-    const segments = url.pathname.split("/").filter((segment) => segment.length > 0);
+    const segments = url.pathname.split("/").filter((segment : string) => segment.length > 0);
 
-    let codeSegment = segments.find((segment) => segment.startsWith("embed-"));
+    let codeSegment = segments.find((segment : string) => segment.startsWith("embed-"));
     if (!codeSegment) {
       codeSegment = segments.find(
-        (segment) => segment !== "e" && segment !== "d" && segment !== "embed",
+        (segment : string) => segment !== "e" && segment !== "d" && segment !== "embed",
       );
     }
     if (!codeSegment) throw new Error("File code not found in URL");
