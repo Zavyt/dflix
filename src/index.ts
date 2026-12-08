@@ -64,6 +64,7 @@ import {
 } from "./providers/xuper/transcode";
 import { clearPlaybackLog, logPlayback, playbackLogInfo } from "./playback-log";
 import { readIndexHtml } from "./partials";
+import dashboardHtml from "../public/dashboard.html" with { type: "text" };
 import {
   beginRequest,
   clearRequestMetrics,
@@ -859,9 +860,7 @@ const app = new Elysia()
 
   /* ------------------------- Estáticos ------------------------- */
   .get("/dashboard", async () => {
-    const file = Bun.file(join(PUBLIC_DIR, "dashboard.html"));
-    if (!(await file.exists())) return new Response("Dashboard no encontrado", { status: 404 });
-    return new Response(file, {
+    return new Response(dashboardHtml as unknown as string, {
       headers: { "content-type": MIME[".html"], "cache-control": "no-store, max-age=0" },
     });
   })
