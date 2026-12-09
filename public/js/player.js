@@ -421,6 +421,8 @@ const DflixPlayer = (() => {
 
   /**
    * Decide cómo reproducir un stream HEVC:
+   *  - direct: la fuente ya es un manifiesto HLS (.m3u8); el navegador lo
+   *    reproduce solo, sin servidor (Safari nativo, el resto Video.js/VHS).
    *  - copy-native: Apple (Safari/iOS). Apple exige HEVC en fMP4; solo se
    *    cambia el contenedor TS→fMP4, sin recodificar a H.264.
    *  - hevc-client: Android/Chrome/Firefox con MSE-HEVC. hls.js 1.6+
@@ -429,8 +431,20 @@ const DflixPlayer = (() => {
    *    remuxea TS→fMP4 sin recodificar para conservar el español.
    *  - transcode: el navegador no decodifica HEVC; hay que convertir a H.264.
    */
+  /** true si la fuente ya es un manifiesto HLS y no un TS crudo. */
+  function isHlsMeta(meta) {
+    if (!meta) return false;
+    if (String(meta.type || '').toLowerCase() === 'application/x-mpegURL') return true;
+    return /\.m3u8($|\?)/i.test(String(meta.src || meta.url || ''));
+  }
+
   function compatMode(meta) {
     if (!meta || !meta.serverId || isLiveServer(meta.serverId)) return 'direct';
+    // HLS directo: la fuente ya trae su manifiesto y el navegador la
+    // reproduce sin tocar el servidor. Solo cuando el audio español es el
+    // primero (o no hay varias pistas); si hay que elegir pista, se sigue
+    // el camino de siempre para que el servidor escoja el español.
+    if (isHlsMeta(meta) && audioDirectSafe(meta)) return 'direct';
     const codec = String(meta.codec || '').toUpperCase();
     if (!/H\.?265|HEVC/.test(codec)) return 'direct';
     if (isAppleNativeHls()) {
@@ -1350,11 +1364,19 @@ const DflixPlayer = (() => {
     compatRunning = true;
     clearTimeout(compatTimer);
     const sourceCodec = String((currentMeta && currentMeta.codec) || 'H265');
+    /* Si el navegador habla HEVC y todavía no se probó el remux del
+       servidor, se intenta primero el remux (barato, sin recodificar) y
+       solo si falla se convierte a H.264. Así un HLS directo que el
+       navegador no acepta (p. ej. HEVC en TS en Safari) no salta directo
+       al H.264. Tras un remux, `transcoded` ya es true y el siguiente
+       intento sí va a H.264, así que no se puede ciclar. */
     const mode = preferredMode === 'copy'
       ? 'copy'
       : currentMeta && currentMeta.hevcClient
         ? 'copy'
-        : 'transcode';
+        : isHevcMeta(currentMeta) && !(currentMeta && currentMeta.transcoded)
+          ? 'copy'
+          : 'transcode';
     try {
       toast(mode === 'copy' ? 'Ajustando el audio y el contenedor…' : 'Preparando el modo compatible H.264…');
       let result;
@@ -1625,7 +1647,7 @@ const DflixPlayer = (() => {
         compatTried = result.mode !== 'copy';
       } catch (e) {
         // Si el modo compatible no arranca, se intenta la fuente original y
-        // el detector de imagen volverá a probar el H.264.
+        // el detector de imagen volverá a probar el remux y luego el H.264.
         compatTried = false;
         compatChecks = 0;
         console.warn('[dflix] modo compatible no disponible:', (e && e.message) || e);
