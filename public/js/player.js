@@ -58,23 +58,6 @@ const DflixPlayer = (() => {
   let compatTried = false, compatRunning = false, compatTimer = null, compatChecks = 0;
   let hevcHls = null;
   let transcodeToken = null;
-  /* Origen del backend de vídeo (VPS) cuando la sesión vive fuera de este
-     origen. Con el backend en local es null y todo sigue same-origin. */
-  let transcodeOrigin = null;
-  /** Origen de una URL de sesión si es distinto al de esta página. */
-  function transcodeUrlOrigin(url) {
-    try {
-      const origin = new URL(String(url || ''), location.href).origin;
-      return origin && origin !== location.origin ? origin : null;
-    } catch (e) {
-      return null;
-    }
-  }
-  /** Registra una sesión de transcode y de dónde se sirve. */
-  function setTranscodeSession(url) {
-    transcodeToken = transcodeTokenOf(url);
-    transcodeOrigin = transcodeToken ? transcodeUrlOrigin(url) : null;
-  }
   let openSeq = 0;
   /* Búsqueda en la barra: punto elegido mientras se prepara una nueva
      sesión de ffmpeg para saltos fuera del tramo ya generado. Si llegan
@@ -952,13 +935,11 @@ const DflixPlayer = (() => {
     return match ? match[1] : null;
   }
 
-  /** Pide al servidor que detenga una conversión concreta y espera a que libere la sesión.
-      Cuando la sesión vive en el VPS, el aviso va a ese origen. */
-  function stopToken(token, origin) {
+  /** Pide al servidor que detenga una conversión concreta y espera a que libere la sesión. */
+  function stopToken(token) {
     if (!token) return Promise.resolve();
     try {
-      const base = origin || transcodeOrigin || '';
-      return fetch(base + '/api/xuper/transcode/stop?token=' + encodeURIComponent(token), { keepalive: true }).catch(() => {});
+      return fetch('/api/xuper/transcode/stop?token=' + encodeURIComponent(token), { keepalive: true }).catch(() => {});
     } catch (e) {
       return Promise.resolve();
     }
@@ -968,7 +949,6 @@ const DflixPlayer = (() => {
   function stopCurrentTranscode() {
     stopToken(transcodeToken);
     transcodeToken = null;
-    transcodeOrigin = null;
   }
 
   /**
@@ -979,7 +959,7 @@ const DflixPlayer = (() => {
   function transcodeControl(action) {
     if (!transcodeToken) return;
     try {
-      fetch((transcodeOrigin || '') + '/api/xuper/transcode/' + action + '?token=' + encodeURIComponent(transcodeToken), {
+      fetch('/api/xuper/transcode/' + action + '?token=' + encodeURIComponent(transcodeToken), {
         keepalive: true,
         cache: 'no-store',
       }).catch(() => {});
@@ -1391,7 +1371,7 @@ const DflixPlayer = (() => {
       if (!isOpen) { stopToken(transcodeTokenOf(result.url)); return false; }
       playbackOffset = result.start;
       const previousToken = transcodeToken;
-      setTranscodeSession(result.url);
+      transcodeToken = transcodeTokenOf(result.url);
       if (previousToken && previousToken !== transcodeToken) stopToken(previousToken);
       destroyHevcHls();
       const nativeCopy = result.mode === 'copy' && isAppleNativeHls();
@@ -1630,7 +1610,7 @@ const DflixPlayer = (() => {
         const result = await requestTranscode(startAt, (mode === 'remux' || mode === 'copy-native') ? 'copy' : 'transcode');
         if (!isOpen || seq !== openSeq) { stopToken(transcodeTokenOf(result.url)); return; }
         playbackOffset = result.start;
-        setTranscodeSession(result.url);
+        transcodeToken = transcodeTokenOf(result.url);
         resumePct = null;
         const nativeCopy = mode === 'copy-native';
         const remux = result.mode === 'copy' && !nativeCopy;
@@ -1797,7 +1777,7 @@ const DflixPlayer = (() => {
             const result = await requestTranscode(0, (mode === 'remux' || mode === 'copy-native') ? 'copy' : 'transcode');
             if (!isOpen || seq !== openSeq) { stopToken(transcodeTokenOf(result.url)); return; }
             playbackOffset = result.start;
-            setTranscodeSession(result.url);
+            transcodeToken = transcodeTokenOf(result.url);
             const nativeCopy = mode === 'copy-native';
             const remux = result.mode === 'copy' && !nativeCopy;
             sources = [{
@@ -2043,7 +2023,7 @@ const DflixPlayer = (() => {
   /** Aplica una sesión de búsqueda (nueva o reutilizada) y salta al punto pedido. */
   function useSeekSession(result, mode, autoplay = true) {
     const previousToken = transcodeToken;
-    setTranscodeSession(result.url);
+    transcodeToken = transcodeTokenOf(result.url);
     if (previousToken && previousToken !== transcodeToken) stopToken(previousToken);
     destroyHevcHls();
     playbackOffset = result.start;
@@ -2356,10 +2336,8 @@ const DflixPlayer = (() => {
     if (event && event.persisted) return;
     stopPresence(true);
     const token = transcodeToken;
-    const origin = transcodeOrigin;
     transcodeToken = null;
-    transcodeOrigin = null;
-    stopToken(token, origin);
+    stopToken(token);
   }
   window.addEventListener('pagehide', releaseTranscodeOnLeave);
   window.addEventListener('beforeunload', releaseTranscodeOnLeave);
