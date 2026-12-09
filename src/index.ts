@@ -80,6 +80,17 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
 const PUBLIC_DIR = join(import.meta.dir, "..", "public");
 
+/* Backend remoto de remux/transcode (VPS). Cuando está definido, esta
+   instancia no convierte nada en local: reenvía la creación de la sesión
+   al VPS y devuelve la URL absoluta del VPS, así el navegador descarga
+   los segmentos directamente del VPS y Vercel no ve ni un byte de vídeo.
+   En Vercel solo se define DFLIX_TRANSCODE_BACKEND (y la clave para
+   firmar el reenvío); en el VPS solo se define DFLIX_TRANSCODE_KEY y
+   es esa clave la que autoriza a abrir sesiones. Sin DFLIX_TRANSCODE_
+   BACKEND el comportamiento es el de siempre: conversión local. */
+const TRANSCODE_BACKEND = (process.env.DFLIX_TRANSCODE_BACKEND || "").replace(/\/+$/, "");
+const TRANSCODE_KEY = process.env.DFLIX_TRANSCODE_KEY || "";
+
 /* ------------------------- Utilidades ------------------------- */
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -539,7 +550,7 @@ const app = new Elysia()
       return jsonError(502, (error as Error).message);
     }
   })
-  .get("/api/providers/:name/transcode", async ({ params, query }) => {
+  .get("/api/providers/:name/transcode", async ({ params, query, request }) => {
     const provider = api.getProvider(params.name) as unknown as {
       transcode?: (
         id: string,
@@ -559,6 +570,53 @@ const app = new Elysia()
     const id = requiredId(query.id);
     const start = Math.max(0, queryNumber(query.start) ?? 0);
     const mode = queryString(query.mode) === "copy" ? "copy" : "transcode";
+    /* Esta instancia es el backend (VPS) cuando no hay reenvío: solo la
+       web (Vercel), que conoce la clave, puede abrir sesiones. Sin clave
+       configurada no se exige nada, como antes. */
+    if (!TRANSCODE_BACKEND && TRANSCODE_KEY) {
+      const given = request.headers.get("x-dflix-transcode-key") || "";
+      if (given !== TRANSCODE_KEY) {
+        return jsonError(403, "Sin autorización para abrir sesiones de vídeo.");
+      }
+    }
+    /* Con backend remoto (Vercel): no se toca ffmpeg ni el disco local.
+       Se reenvía la creación al VPS y se devuelve su URL en absoluto, para
+       que el navegador pida el manifiesto y los segmentos directamente al
+       VPS. Si el VPS no responde, se avisa con 502 en lugar de intentar
+       una conversión local que en serverless no puede funcionar. */
+    if (TRANSCODE_BACKEND) {
+      try {
+        const forward = new URL(
+          `${TRANSCODE_BACKEND}/api/providers/${encodeURIComponent(params.name)}/transcode`,
+        );
+        forward.searchParams.set("id", id);
+        forward.searchParams.set("start", String(start));
+        forward.searchParams.set("mode", mode);
+        const upstream = await fetch(forward, {
+          headers: TRANSCODE_KEY ? { "x-dflix-transcode-key": TRANSCODE_KEY } : {},
+          /* El VPS puede tardar en resolver la fuente la primera vez
+             (sesión del portal); 45 s cabe en el límite de 60 s de una
+             función serverless en Vercel y da margen sin colgar al usuario. */
+          signal: AbortSignal.timeout(45_000),
+        });
+        const data = await upstream.json().catch(() => ({})) as {
+          url?: unknown;
+          error?: unknown;
+        };
+        if (!upstream.ok || typeof data.url !== "string" || !data.url) {
+          return jsonError(
+            502,
+            typeof data.error === "string" && data.error
+              ? data.error
+              : "El servidor de vídeo no respondió.",
+          );
+        }
+        const absolute = new URL(data.url, TRANSCODE_BACKEND).href;
+        return { ok: true, provider: params.name, ...data, url: absolute };
+      } catch (error) {
+        return jsonError(502, (error as Error).message || "El servidor de vídeo no respondió.");
+      }
+    }
     try {
       const result = await provider.transcode(id, start, mode);
       return { ok: true, provider: params.name, ...result };
